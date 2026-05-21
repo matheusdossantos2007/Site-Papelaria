@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="pt-br">
+    <!DOCTYPE html>
+    <html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadernos</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    </li>
+            
+
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .carousel-item img {
+            height: 650px;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.55);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .price {
+            font-weight: bold;
+            color: #198754;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            margin-top: 50px;
+        }
+        .carousel-item{
+            background-color: transparent;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid">
+        <a class="navbar-brand text-white" href="index.html">Anime Paper</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="sobre.html">Sobre</a>
+                </li>
+
+                
+
+                <!-- ✅ CARRINHO CORRIGIDO -->
+                <li class="nav-item position-relative">
+                    <a class="nav-link text-white" href="carrinho.html">
+                        🛒 Carrinho
+                        <span id="contador-carrinho"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            0
+                        </span>
+                    </a>
+                </li>
+
+                <!-- MENU PRODUTOS -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-white" href="#" role="button"
+                        data-bs-toggle="dropdown">
+                        Produtos
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="cadernos.html">Cadernos</a></li>
+                        <li><a class="dropdown-item" href="canetas.html">Canetas</a></li>
+                        <li><a class="dropdown-item" href="estojos.html">Estojos</a></li>
+                        <li><a class="dropdown-item" href="mochilas.html">Mochilas</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+
+            <!-- BUSCA -->
+            
+
+        </div>
+    </div>
+</nav>
+</header>
+
+    <main>
+</br>
+</br>
+
+    <style>
+    #carouselExampleIndicators {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .carousel-item img {
+        height: 700px;
+        object-fit: cover;
+    }
+    
+.navbar-custom {
+    background-color: #C8C4FE;
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #28a745;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 5px;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+}
+ .toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #28a745;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 5px;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+}
+.btn-comprar {
+  width: 100%;
+  padding: 12px;
+  background-color: #28a745; 
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: 0.3s;
+}
+
+.btn-comprar:hover {
+  background-color: #218838;
+  transform: scale(1.02);
+}
+
+</style>
+</br>
+
+
+<script>
+function atualizarContador() {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    document.getElementById("contador-carrinho").innerText = carrinho.length;
+}
+
+// roda quando a página carrega
+atualizarContador();
+</script>
+    <!-- MAIN -->
+    <main>
+        <section class="container my-5">
+
+            <div class="card shadow-lg p-4">
+
+                <h2 class="text-center mb-4">
+                    💳 Finalizar Compra
+                </h2>
+
+                <div class="row checkout-row">
+
+                    <!-- FORMULÁRIO -->
+                    <div class="col-md-7">
+
+                        <h5>Dados do Cliente</h5>
+
+                        <form class="p-2">
+
+                            <!-- NOME -->
+                            <input id="nome" class="form-control mb-1" placeholder="Nome completo">
+                            <small id="erroNome" class="text-danger"></small>
+
+                            <!-- EMAIL -->
+                            <input id="email" class="form-control mt-3 mb-1" placeholder="Email">
+                            <small id="erroEmail" class="text-danger"></small>
+
+                            <!-- CPF -->
+                            <input id="cpf" class="form-control mt-3 mb-1" placeholder="CPF" maxlength="14"
+                                oninput="mascaraCPF(this)">
+                            <small id="erroCpf" class="text-danger"></small>
+
+                            <!-- ENDEREÇO -->
+                            <input id="endereco" class="form-control mt-3 mb-1" placeholder="Endereço">
+                            <small id="erroEndereco" class="text-danger"></small>
+
+                            <!-- PAGAMENTO -->
+                            <h5 class="mt-4">Pagamento</h5>
+
+                           <select id="pagamento" class="form-select mb-3" onchange="mostrarPagamento()">
+                            <option value="debito">Débito</option>
+                            <option value="cartao">Crédito</option>
+                            <option value="pix">Pix</option>
+                            <option value="boleto">Boleto</option>
+                        </select>
+
+                            <!-- ÁREA CARTÃO -->
+                            <div id="area-credito">
+
+    <!-- NÚMERO DO CARTÃO -->
+    <input 
+        id="cartao"
+        class="form-control mb-1"
+        placeholder="Número do cartão (16 dígitos)"
+        maxlength="16"
+        inputmode="numeric"
+        oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+    >
+
+    <small id="erroCartao" class="text-danger"></small>
+
+    <div class="row mt-3">
+
+        <!-- VALIDADE -->
+        <div class="col-md-6">
+
+            <input
+                id="validade"
+                class="form-control mb-1"
+                placeholder="MM/AA"
+                maxlength="5"
+                oninput="formatarValidade(this)"
+            >
+
+            <small id="erroValidade" class="text-danger"></small>
+
+        </div>
+
+        <!-- CVV -->
+        <div class="col-md-6">
+
+            <input
+                id="cvv"
+                class="form-control mb-1"
+                placeholder="CVV (3 ou 4 dígitos)"
+                maxlength="4"
+                inputmode="numeric"
+                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+            >
+
+            <small id="erroCvv" class="text-danger"></small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+                            
+                            <!-- PIX -->
+<div id="area-pix" style="display:none;">
+
+    <div class="text-center mt-4">
+
+        <p>Escaneie o QR Code:</p>
+
+        <img class="qr-code mb-4"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PagamentoPix123">
+
+        <!-- CHAVE PIX -->
+        <div class="border rounded p-3 bg-light">
+
+            <h5>🔑 Chave Pix</h5>
+
+            <div
+                class="bg-white border rounded p-2 fw-bold text-break">
+
+                animepaper@pix.com
+
+            </div>
+
+            <button
+                type="button"
+                class="btn btn-success w-100 mt-3"
+                onclick="copiarPix()">
+
+                📋 Copiar chave Pix
+
+            </button>
+
+            <!-- MENSAGEM -->
+            <div id="mensagem-pix"
+    class="text-success fw-bold text-center mt-3"
+    style="display:none;">
+
+    ✅ Chave Pix copiada!
+
+</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+                                                    <!-- BOLETO -->
+                        <div id="area-boleto" style="display:none;">
+
+                            <div class="border rounded p-3 mt-4 bg-light">
+
+                                <h5>📄 Boleto Bancário</h5>
+
+                                <p class="mb-2">
+                                    Código do boleto:
+                                </p>
+
+                                <div class="bg-white border p-2 rounded text-break fw-bold">
+                                    34191.79001 01043.510047 91020.150008 8 91350026000
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="btn btn-success w-100 mt-3"
+                                    onclick="copiarBoleto()">
+
+                                    📋 Copiar código do boleto
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                            <!-- BOTÃO -->
+                            <button type="button"
+                                class="btn btn-success w-100 mt-4"
+                                onclick="finalizarPagamento()">
+
+                                ✅ Finalizar Pagamento
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <!-- RESUMO -->
+                    <div class="col-md-5">
+
+                        <h5>Resumo do Pedido</h5>
+
+                        <div id="resumo-pedido" class="mt-3"></div>
+
+                        <h4 class="mt-4">
+                            Total:
+                            <span id="total" class="text-success">
+                                R$ 0,00
+                            </span>
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="navbar-custom text-white text-center p-4">
+
+        <p class="mb-2">
+            © 2026 Papelaria Anime Paper - Todos os direitos reservados
+        </p>
+
+        <a class="text-white text-decoration-none" href="suporte.html">
+            FAQ / Suporte
+        </a>
+
+    </footer>
+
+    <!-- BOOTSTRAP -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- SCRIPT -->
+    <script>
+
+        // CONTADOR CARRINHO
+        function atualizarContador() {
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            document.getElementById("contador-carrinho").innerText = carrinho.length;
+        }
+
+        atualizarContador();
+
+        // MOSTRAR MÉTODO PAGAMENTO
+       function mostrarPagamento() {
+
+    let metodo = document.getElementById("pagamento").value;
+
+    let credito = document.getElementById("area-credito");
+    let pix = document.getElementById("area-pix");
+    let boleto = document.getElementById("area-boleto");
+
+    credito.style.display = "none";
+    pix.style.display = "none";
+    boleto.style.display = "none";
+
+    if (metodo === "pix") {
+
+        pix.style.display = "block";
+
+    }
+
+    else if (metodo === "boleto") {
+
+        boleto.style.display = "block";
+
+    }
+
+    else {
+
+        credito.style.display = "block";
+
+    }
+}
+
+        // MÁSCARA CPF
+        function mascaraCPF(input) {
+
+            let valor = input.value.replace(/\D/g, "");
+
+            valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
+            valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
+            valor = valor.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+
+            input.value = valor;
+        }
+
+        // FINALIZAR PAGAMENTO
+        function finalizarPagamento() {
+
+            let nome = document.getElementById("nome").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let cpf = document.getElementById("cpf").value.trim();
+            let endereco = document.getElementById("endereco").value.trim();
+
+            let cartao = document.getElementById("cartao").value.trim();
+            let validade = document.getElementById("validade").value.trim();
+            let cvv = document.getElementById("cvv").value.trim();
+
+            let metodo = document.getElementById("pagamento").value;
+
+            // LIMPAR ERROS
+            document.getElementById("erroNome").innerText = "";
+            document.getElementById("erroEmail").innerText = "";
+            document.getElementById("erroCpf").innerText = "";
+            document.getElementById("erroEndereco").innerText = "";
+            document.getElementById("erroCartao").innerText = "";
+            document.getElementById("erroValidade").innerText = "";
+            document.getElementById("erroCvv").innerText = "";
+
+            let erro = false;
+
+            // VALIDAÇÕES
+            if (nome === "") {
+                document.getElementById("erroNome").innerText = "Digite seu nome";
+                erro = true;
+            }
+
+            if (email === "") {
+                document.getElementById("erroEmail").innerText = "Digite seu email";
+                erro = true;
+            }
+            else if (!email.includes("@")) {
+                document.getElementById("erroEmail").innerText = "Email inválido";
+                erro = true;
+            }
+
+            if (cpf === "") {
+                document.getElementById("erroCpf").innerText = "Digite seu CPF";
+                erro = true;
+            }
+
+            if (endereco === "") {
+                document.getElementById("erroEndereco").innerText = "Digite seu endereço";
+                erro = true;
+            }
+
+            // CARTÃO
+            if (metodo === "cartao" || metodo === "debito") {
+
+                if (cartao === "") {
+                    document.getElementById("erroCartao").innerText = "Digite o número do cartão";
+                    erro = true;
+                }
+
+                if (validade === "") {
+                    document.getElementById("erroValidade").innerText = "Digite a validade";
+                    erro = true;
+                }
+
+                if (cvv === "") {
+                    document.getElementById("erroCvv").innerText = "Digite o CVV";
+                    erro = true;
+                }
+            }
+
+            // PARAR
+            if (erro) return;
+
+            // LIMPAR STORAGE
+            localStorage.removeItem("carrinho");
+            localStorage.removeItem("produtoCompra");
+            localStorage.removeItem("valorTotal");
+
+            // ZERAR CONTADOR
+            document.getElementById("contador-carrinho").innerText = 0;
+
+            // TELA SUCESSO
+            document.body.innerHTML = `
+
+            <div class="d-flex justify-content-center align-items-center vh-100 bg-light">
+
+                <div class="card shadow-lg p-5 text-center"
+                    style="max-width: 400px; width: 100%;">
+
+                    <div style="font-size: 60px;">✅</div>
+
+                    <h2 class="mt-3">
+                        Pagamento concluído!
+                    </h2>
+
+                    <p class="text-muted">
+                        O que você gostaria de fazer agora?
+                    </p>
+
+                    <div class="mt-4 d-grid gap-2">
+
+                        <a href="avaliacao.html"
+                            class="btn btn-outline-primary">
+
+                            ⭐ Avaliar compra
+
+                        </a>
+
+                        <a href="index.html"
+                            class="btn btn-primary">
+
+                            🏠 Voltar para início
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+            `;
+        }
+
+        
+
+let dadosStorage = JSON.parse(localStorage.getItem("produtoCompra"));
+
+if (!dadosStorage || dadosStorage.length === 0) {
+
+    let resumo = document.getElementById("resumo-pedido");
+
+    resumo.innerHTML = "<p>Nenhum produto encontrado.</p>";
+
+}
+
+// FORMATA VALIDADE MM/AA
+function formatarValidade(input) {
+
+    let valor = input.value.replace(/\D/g, '');
+
+    if (valor.length >= 3) {
+        valor = valor.substring(0,2) + '/' + valor.substring(2,4);
+    }
+
+    input.value = valor;
+}
+
+
+// boleto
+function copiarBoleto() {
+
+    let codigo =
+    "34191.79001 01043.510047 91020.150008 8 91350026000";
+
+    navigator.clipboard.writeText(codigo);
+    
+    alert("Código do boleto copiado!");
+}
+
+
+// pix 
+function copiarPix() {
+
+    let chavePix = "animepaper@pix.com";
+
+    navigator.clipboard.writeText(chavePix);
+
+    let mensagem = document.getElementById("mensagem-pix");
+
+    mensagem.style.display = "block";
+
+    setTimeout(() => {
+
+        mensagem.style.display = "none";
+
+    }, 3000);
+}
+
+// PEGAR PRODUTO ESCOLHIDO
+
+
+let resumo = document.getElementById("resumo-pedido");
+let totalHTML = document.getElementById("total");
+
+let total = 0;
+
+if (!dadosStorage) {
+
+    resumo.innerHTML = "<p>Nenhum produto encontrado.</p>";
+
+} else 
+
+    // LIMPA
+    resumo.innerHTML = "";
+
+// SE FOR ARRAY (comprar tudo)
+if (Array.isArray(dadosStorage)) {
+
+    dadosStorage.forEach(produto => {
+
+        total += Number(produto.preco);
+
+        resumo.innerHTML += `
+
+            <div class="card p-2 mb-3 shadow-sm">
+
+                <div 
+                    class="d-flex justify-content-center align-items-center bg-white rounded"
+                    style="height:230px; overflow:hidden;">
+
+                    <img 
+                        src="${produto.img}" 
+                        class="rounded"
+                        style="
+                            max-height:220px;
+                            max-width:100%;
+                            object-fit:contain;
+                        ">
+
+                </div>
+
+                <h6 class="mt-2 mb-1">
+                    ${produto.nome}
+                </h6>
+
+                <p class="text-success fw-bold mb-0">
+                    R$ ${Number(produto.preco).toFixed(2)}
+                </p>
+
+            </div>
+
+        `;
+    });
+
+} 
+
+// SE FOR PRODUTO ÚNICO
+else {
+
+    total = Number(dadosStorage.preco);
+
+    resumo.innerHTML = `
+
+        <div class="card p-2 shadow-sm">
+
+            <div 
+                class="d-flex justify-content-center align-items-center bg-white rounded"
+                style="height:230px; overflow:hidden;">
+
+                <img 
+                    src="${dadosStorage.img}" 
+                    class="rounded"
+                    style="
+                        max-height:220px;
+                        max-width:100%;
+                        object-fit:contain;
+                    ">
+
+            </div>
+
+            <h6 class="mt-2 mb-1">
+                ${dadosStorage.nome}
+            </h6>
+
+            <p class="text-success fw-bold mb-0">
+                R$ ${Number(dadosStorage.preco).toFixed(2)}
+            </p>
+
+        </div>
+
+    `;
+}
+
+totalHTML.innerText = `R$ ${total.toFixed(2)}`;
+
+// LIMPAR DADOS AO SAIR DA PÁGINA
+window.addEventListener("beforeunload", function () {
+
+    localStorage.removeItem("produtoCompra");
+
+    // LIMPA ÁREA DO RESUMO
+    let resumo = document.getElementById("resumo-pedido");
+    let totalHTML = document.getElementById("total");
+
+    if (resumo) {
+        resumo.innerHTML = "<p>Nenhum produto encontrado.</p>";
+    }
+
+    if (totalHTML) {
+        totalHTML.innerText = "R$ 0,00";
+    }
+
+});
+
+</script>
+
+
+</body>
+
+</html>

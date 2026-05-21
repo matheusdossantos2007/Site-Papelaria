@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="pt-br">
+    <!DOCTYPE html>
+    <html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadernos</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    </li>
+            
+
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .carousel-item img {
+            height: 650px;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.55);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .price {
+            font-weight: bold;
+            color: #198754;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            margin-top: 50px;
+        }
+        .carousel-item{
+            background-color: transparent;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid">
+        <a class="navbar-brand text-white" href="index.html">Anime Paper</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="sobre.html">Sobre</a>
+                </li>
+
+                
+
+                <!-- ✅ CARRINHO CORRIGIDO -->
+                <li class="nav-item position-relative">
+                    <a class="nav-link text-white" href="carrinho.html">
+                        🛒 Carrinho
+                        <span id="contador-carrinho"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            0
+                        </span>
+                    </a>
+                </li>
+
+                <!-- MENU PRODUTOS -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-white" href="#" role="button"
+                        data-bs-toggle="dropdown">
+                        Produtos
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="cadernos.html">Cadernos</a></li>
+                        <li><a class="dropdown-item" href="canetas.html">Canetas</a></li>
+                        <li><a class="dropdown-item" href="estojos.html">Estojos</a></li>
+                        <li><a class="dropdown-item" href="mochilas.html">Mochilas</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+
+            <!-- BUSCA -->
+            <form class="d-flex" onsubmit="buscarProduto(event)">
+                <input id="searchInput" class="form-control me-2" type="search" placeholder="Buscar produto...">
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+
+        </div>
+    </div>
+</nav>
+</header>
+
+    <main>
+</br>
+</br>
+
+    <style>
+    #carouselExampleIndicators {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .carousel-item img {
+        height: 700px;
+        object-fit: cover;
+    }
+    
+.navbar-custom {
+    background-color: #C8C4FE;
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #28a745;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 5px;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+</style>
+</br>
+
+
+ <section class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-4 fw-bold">Nossos Modelos de Canetas:</h2>
+ 
+                <div class="row g-4">
+ 
+                    <div class="col-md-3">
+                        <div class="card h-10">
+                            <a href="produto.html?nome=Caneta Toge Inumaki&preco=10.00&img=img/Caneta1 copiar.png"
+class="text-decoration-none text-dark">
+                            <img src="img/caneta_1024.png"class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caneta Toge Inumaki</h5>
+                                <p>Caneta personalizada</p>
+                                <p class="price">R$ 10,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+
+                                <button onclick="adicionarCarrinho(
+                                'Caneta Toge Inumaki',
+                                '10.00',
+                                'img/Caneta1 copiar.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Caneta Toge Inumaki','10.00','img/Caneta1 copiar.png')" class="btn btn-primary w-100">
+                            Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-10">
+                            <a href="produto.html?nome=Caneta Jujutsu Kaisen&preco=22.00&img=img/Caneta2 copiar.jpg"
+class="text-decoration-none text-dark">
+                            <img src="img/caneta2corri.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caneta Jujutsu Kaisen</h5>
+                                <p>Caneta personalizada</p>
+                                <p class="price">R$ 22,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caneta Jujutsu Kaisen',
+                                '22.00',
+                                'img/Caneta2 copiar.jpg'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Caneta Jujutsu Kaisen','22.00','img/Caneta2 copiar.jpg')" class="btn btn-primary w-100">
+                            Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-10">
+                            <a href="produto.html?nome=Caneta Jujutsu Kaisen&preco=14.20&img=img/Caneta3 copiar.png"
+class="text-decoration-none text-dark">
+                            <img src="img/imagem3corri.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caneta Jujutsu Kaisen</h5>
+                                <p>Caneta personalizada</p>
+                                <p class="price">R$ 14,20</p>
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caneta Jujutsu Kaisen',
+                                '14.20',
+                                'img/Caneta3 copiar.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                           <button onclick="comprarDireto('Caneta Jujutsu Kaisen','14.20','img/Caneta3 copiar.png')" class="btn btn-primary w-100">
+                            Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-10">
+                            <a href="produto.html?nome=Caneta Jujutsu Kaisen&preco=15.20&img=img/Caneta44 copiar.png"
+class="text-decoration-none text-dark">
+                            <img src="img/imagem44corri.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caneta Jujutsu Kaisen</h5>
+                                <p>Caneta personalizada</p>
+                                <p class="price">R$ 15,20</p>
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caneta Jujutsu Kaisen',
+                                '15.20',
+                                'img/Caneta44 copiar.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Caneta Jujutsu Kaisen','15.20','img/Caneta44 copiar.png')" class="btn btn-primary w-100">
+                            Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-10">
+                            <a href="produto.html?nome=Caneta Naruto&preco=17.10&img=img/caneta15.png"
+class="text-decoration-none text-dark">
+                            <img src="img/caneta15corrigida.png"class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caneta Naruto</h5>
+                                <p>Caneta personalizada</p>
+                                <p class="price">R$ 17,10</p>
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caneta Naruto',
+                                '17.10',
+                                'img/caneta15.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Caneta Naruto','17.10','img/caneta15.png')" class="btn btn-primary w-100">
+                            Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-10">
+                            <a href="produto.html?nome=Caneta Naruto&preco=18.00&img=img/caneta14.png"
+class="text-decoration-none text-dark">
+                            <img src="img/imagem14corri.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caneta Naruto</h5>
+                                <p>Caneta personalizada</p>
+                                <p class="price">R$ 18,00</p>
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                <button onclick="adicionarCarrinho(
+                                'Caneta Naruto',
+                                '18.00',
+                                'img/caneta14.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Caneta Naruto','18.00','img/caneta14.png')" class="btn btn-primary w-100">
+                            Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-10">
+                            <a href="produto.html?nome=Caneta Naruto&preco=23.00&img=img/caneta16.png"
+class="text-decoration-none text-dark">
+                            <img src="img/imagem16corri.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caneta Naruto</h5>
+                                <p>Caneta personalizada</p>
+                                <p class="price">R$ 23,00</p>
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caneta Naruto',
+                                '23.00',
+                                'img/caneta16.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Caneta Naruto','23.00','img/caneta16.png')" class="btn btn-primary w-100">
+                            Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-10">
+                            <a href="produto.html?nome=Caneta Naruto&preco=7.50&img=img/caneta17.png"
+class="text-decoration-none text-dark">
+                            <img src="img/imagem17corri.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caneta Naruto</h5>
+                                <p>Caneta personalizada</p>
+                                <p class="price">R$ 7,50</p>
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caneta Naruto',
+                                '7.50',
+                                'img/caneta17.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Caneta Naruto','7.50','img/caneta17.png')" class="btn btn-primary w-100">
+                            Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-10">
+                            <a href="produto.html?nome=Caneta One Piece&preco=12.40&img=img/caneta18.png"
+class="text-decoration-none text-dark">
+                            <img src="img/imagem18corri.png"class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caneta One Piece</h5>
+                                <p>Caneta personalizada</p>
+                                <p class="price">R$ 12,40</p>
+                            </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caneta One Piece',
+                                '12.40',
+                                'img/caneta18.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Caneta One Piece','12.40','img/caneta18.png')" class="btn btn-primary w-100">
+                            Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-10">
+                            <a href="produto.html?nome=Caneta One Piece&preco=11.00&img=img/caneta19.png"
+class="text-decoration-none text-dark">
+                            <img src="img/imagem19corri.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caneta One Piece</h5>
+                                <p>Caneta personalizada</p>
+                                <p class="price">R$ 11,00</p>
+                            </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caneta One Piece',
+                                '11.00',
+                                'img/caneta19.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Caneta One Piece','11.00','img/caneta19.png')" class="btn btn-primary w-100">
+                            Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-10">
+                            <a href="produto.html?nome=Caneta One Piece&preco=8.50&img=img/caneta20.png"
+class="text-decoration-none text-dark">
+                            <img src="img/caneta20corri.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caneta One Piece</h5>
+                                <p>Caneta personalizada</p>
+                                <p class="price">R$ 8,50</p>
+                            </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caneta One Piece',
+                                '8.50',
+                                'img/caneta20.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Caneta One Piece','8.50','img/caneta20.png')" class="btn btn-primary w-100">
+                            Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-10">
+                            <a href="produto.html?nome=Caneta One Piece&preco=9.50&img=img/caneta21.png"
+class="text-decoration-none text-dark">
+                            <img src="img/imagem21corri.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caneta One Piece</h5>
+                                <p>Caneta personalizada</p>
+                                <p class="price">R$ 9,50</p>
+                            </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caneta One Piece',
+                                '9.50',
+                                'img/caneta21.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Caneta One Piece','9.50','img/caneta21.png')" class="btn btn-primary w-100">
+                            Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-10">
+                            <a href="produto.html?nome=Caneta Demon Slayer&preco=9.00&img=img/caneta23.png"
+class="text-decoration-none text-dark">
+                            <img src="img/imagem23corri.png"class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caneta Demon Slayer</h5>
+                                <p>Caneta personalizada</p>
+                                <p class="price">R$ 9,00</p>
+                            </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caneta Demon Slayer',
+                                '9.00',
+                                'img/caneta23.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Caneta Demon Slayer','9.00','img/caneta23.png')" class="btn btn-primary w-100">
+                            Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-10">
+                        <a href="produto.html?nome=Caneta Demon Slayer&preco=19.00&img=img/caneta24.png"
+                        class="text-decoration-none text-dark">
+                            <img src="img/caneta24corri.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caneta Demon Slayer</h5>
+                                <p>Caneta personalizada</p>
+                                <p class="price">R$ 19,00</p>
+                            </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caneta Demon Slayer',
+                                '19.00',
+                                'img/caneta24.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Caneta Demon Slayer','19.00','img/caneta24.png')" class="btn btn-primary w-100">
+                            Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <div class="card h-10">
+                            <a href="produto.html?nome=Caneta Demon Slayer&preco=18.50&img=img/caneta25.png"
+class="text-decoration-none text-dark">
+                            <img src="img/imagem25corri.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caneta Demon Slayer</h5>
+                                <p>Caneta personalizada</p>
+                                <p class="price">R$ 18,50</p>
+                            </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caneta Demon Slayer',
+                                '18.50',
+                                'img/caneta25.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Caneta Demon Slayer','18.50','img/caneta25.png')" class="btn btn-primary w-100">
+                            Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-10">
+                            <a href="produto.html?nome=Caneta Demon Slayer&preco=20.00&img=img/caneta26.png"
+class="text-decoration-none text-dark">
+                            <img src="img/imagem26corri.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caneta Demon Slayer</h5>
+                                <p>Caneta personalizada</p>
+                                <p class="price">R$ 20,00</p>
+                            </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caneta Demon Slayer',
+                                '20.00',
+                                'img/caneta26.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Caneta Demon Slayer','20.00','img/caneta26.png')" class="btn btn-primary w-100">
+                            Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    
+ 
+ 
+                </div>
+            </div>
+        </section>
+    </main>
+ 
+
+<div id="mensagemCarrinho" class="toast">
+  Produto adicionado ao carrinho!
+</div>
+
+                <script>
+function atualizarContador() {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    document.getElementById("contador-carrinho").innerText = carrinho.length;
+}
+
+// roda quando a página carrega
+atualizarContador();
+</script>
+
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+
+<script>
+function buscarProduto(event) {
+    event.preventDefault();
+
+    const texto = document.getElementById("searchInput").value.toLowerCase();
+    const produtos = document.querySelectorAll(".col-md-3");
+
+    let encontrou = false;
+
+    produtos.forEach(produto => {
+        const nome = produto.innerText.toLowerCase();
+
+        if (nome.includes(texto)) {
+            produto.style.display = "block";
+            encontrou = true;
+        } else {
+            produto.style.display = "none";
+        }
+    });
+
+    if (!encontrou) {
+        alert("Nenhum produto encontrado!");
+    }
+}
+</script>
+<script>
+function adicionarCarrinho(nome, preco, img) {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    carrinho.push({
+        nome: nome,
+        preco: parseFloat(preco),
+        img: img
+    });
+
+    localStorage.setItem("carrinho", JSON.stringify(carrinho));
+
+    atualizarContador(); // atualiza número do carrinho
+
+    mostrarMensagem();
+}
+
+// contador
+function atualizarContador() {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+    document.getElementById("contador-carrinho").innerText = carrinho.length;
+}
+
+// roda quando carregar
+atualizarContador();
+
+function mostrarMensagem() {
+    const msg = document.getElementById("mensagemCarrinho");
+
+    msg.classList.add("show");
+
+    setTimeout(() => {
+        msg.classList.remove("show");
+    }, 2000); // desaparece em 2 segundos
+}
+
+function comprarItem(index) {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    let produto = carrinho[index];
+
+    // salva só o item escolhido
+    localStorage.setItem("produtoCompra", JSON.stringify(produto));
+
+    // vai pra tela de pagamento
+    window.location.href = "pagamento.html";
+}
+function comprarDireto(nome, preco, img) {
+
+    let produto = {
+        nome: nome,
+        preco: Number(preco),
+        img: img
+    };
+
+    // salva só o produto escolhido
+    localStorage.setItem("produtoCompra", JSON.stringify(produto));
+
+    // vai para a página de pagamento
+    window.location.href = "pagamento.html";
+}
+``
+
+
+</script>
+
+
+    <!-- FOOTER -->
+    <footer class="navbar-custom text-white text-center  p-3">
+        <p class="mb-0"><br>© 2026 Papelaria Anime Paper - Todos os direitos reservados
+        </p>
+
+    <li class="nav-item">
+     <a class="nav-link active text-white" aria-current="page" href="suporte.html">FAQ / Suporte</a>
+     </li>
+
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

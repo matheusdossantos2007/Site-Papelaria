@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="pt-br">
+    <!DOCTYPE html>
+    <html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadernos</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    </li>
+            
+
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .carousel-item img {
+            height: 650px;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.55);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .price {
+            font-weight: bold;
+            color: #198754;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            margin-top: 50px;
+        }
+        .carousel-item{
+            background-color: transparent;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid">
+        <a class="navbar-brand text-white" href="index.html">Anime Paper</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="sobre.html">Sobre</a>
+                </li>
+
+                
+
+                <!-- ✅ CARRINHO CORRIGIDO -->
+                <li class="nav-item position-relative">
+                    <a class="nav-link text-white" href="carrinho.html">
+                        🛒 Carrinho
+                        <span id="contador-carrinho"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            0
+                        </span>
+                    </a>
+                </li>
+
+                <!-- MENU PRODUTOS -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-white" href="#" role="button"
+                        data-bs-toggle="dropdown">
+                        Produtos
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="cadernos.html">Cadernos</a></li>
+                        <li><a class="dropdown-item" href="canetas.html">Canetas</a></li>
+                        <li><a class="dropdown-item" href="estojos.html">Estojos</a></li>
+                        <li><a class="dropdown-item" href="mochilas.html">Mochilas</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+
+            <!-- BUSCA -->
+            <form class="d-flex" onsubmit="buscarProduto(event)">
+                <input id="searchInput" class="form-control me-2" type="search" placeholder="Buscar produto...">
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+
+        </div>
+    </div>
+</nav>
+</header>
+
+    <main>
+</br>
+</br>
+
+    <style>
+    #carouselExampleIndicators {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .carousel-item img {
+        height: 700px;
+        object-fit: cover;
+    }
+    
+.navbar-custom {
+    background-color: #C8C4FE;
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #28a745;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 5px;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+</style>
+
+
+    
+
+        <!-- PRODUTOS -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-4 fw-bold">Nossos Modelos de Cadernos:</h2>
+
+                <div class="row g-4">
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                        <a href="produto.html?nome=Caderno Naruto&preco=35.00&img=img/Caderno01.png"
+                        class="text-decoration-none text-dark">
+                            <img src="img/Caderno01.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caderno Naruto</h5>
+                                <p>Capa dura personalizada</p>
+                                <p class="price">R$ 35,00</p></a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>   
+                                <button onclick="adicionarCarrinho(
+                                'Caderno Naruto',
+                                '35.00',
+                                'img/Caderno01.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Caderno Naruto','35.00','img/Caderno01.png')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                        <a href="produto.html?nome=Caderno Naruto&preco=26.00&img=img/Caderno2.jpg"
+                        class="text-decoration-none text-dark">
+                            <img src="img/Caderno2.jpg" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caderno Naruto</h5>
+                                <p>Capa dura personalizada</p>
+                                <p class="price">R$ 26,00</p></a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caderno Naruto',
+                                '26.00',
+                                'img/Caderno2.jpg'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Caderno Naruto','26.00','img/Caderno2.jpg')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                        <a href="produto.html?nome=Caderno Naruto&preco=28.10&img=img/Caderno888.jpg"
+                        class="text-decoration-none text-dark">
+                            <img src="img/Caderno888.jpg" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caderno Naruto</h5>
+                                <p>Capa dura personalizada</p>
+                                <p class="price">R$ 28,10</p></a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caderno Naruto',
+                                '28.10',
+                                'img/Caderno888.jpg'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Caderno Naruto','28.10','img/Caderno888.jpg')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                        <a href="produto.html?nome=Caderno Naruto&preco=29.30&img=img/Caderno4.png"
+                        class="text-decoration-none text-dark">
+                            <img src="img/Caderno4.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caderno Naruto</h5>
+                                <p>Capa dura personalizada</p>
+                                <p class="price">R$ 29,30</p></a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caderno Naruto',
+                                '29.30',
+                                'img/Caderno4.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Caderno Naruto','29.30','img/Caderno4.png')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                        <a href="produto.html?nome=Caderno Jujutsu Kaisen&preco=36.50&img=img/caderno16.png"
+                        class="text-decoration-none text-dark">
+                            <img src="img/caderno16.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caderno Jujutsu Kaisen</h5>
+                                <p>Capa dura personalizada</p>
+                                <p class="price">R$ 36,50</p></a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caderno Jujutsu Kaisen',
+                                '36.50',
+                                'img/caderno16.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Caderno Jujutsu Kaisen','36.50','img/caderno16.png')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                        <a href="produto.html?nome=Caderno Jujutsu Kaisen&preco=34.00&img=img/caderno17.png"
+                        class="text-decoration-none text-dark">
+                            <img src="img/caderno17.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caderno Jujutsu Kaisen</h5>
+                                <p>Capa dura personalizada</p>
+                                <p class="price">R$ 34,00</p></a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caderno Jujutsu Kaisen',
+                                '34.00',
+                                'img/caderno17.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Caderno Jujutsu Kaisen','34.00','img/caderno17.png')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                        <a href="produto.html?nome=Caderno Jujutsu Kaisen&preco=32.00&img=img/caderno18.png"
+                        class="text-decoration-none text-dark">
+                            <img src="img/caderno18.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caderno Jujutsu Kaisen</h5>
+                                <p>Capa dura personalizada</p>
+                                <p class="price">R$ 32,00</p></a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caderno Jujutsu Kaisen',
+                                '32.00',
+                                'img/caderno18.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Caderno Jujutsu Kaisen','32.00','img/caderno18.png')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                    <a href="produto.html?nome=Caderno Jujutsu Kaisen&preco=36.90&img=img/caderno19.png"
+                    class="text-decoration-none text-dark">
+                            <img src="img/caderno19.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caderno Jujutsu Kaisen</h5>
+                                <p>Capa dura personalizada</p>
+                                <p class="price">R$ 36,90</p></a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caderno Jujutsu Kaisen',
+                                '36.90',
+                                'img/caderno19.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Caderno Jujutsu Kaisen','36.90','img/caderno19.png')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                        <a href="produto.html?nome=Caderno One Piece&preco=30.00&img=img/caderno20.png"
+                        class="text-decoration-none text-dark">
+                            <img src="img/caderno20.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caderno One Piece</h5>
+                                <p>Capa dura personalizada</p>
+                                <p class="price">R$ 30,00</p></a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                               <button onclick="adicionarCarrinho(
+                                'Caderno One Piece',
+                                '30.00',
+                                'img/caderno20.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Caderno One Piece','30.00','img/caderno20.png')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Caderno One Piece&preco=37.40&img=img/caderno21.png"
+                            class="text-decoration-none text-dark">
+                            <img src="img/caderno21.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caderno One Piece</h5>
+                                <p>Capa dura personalizada</p>
+                                <p class="price">R$ 37,40</p></a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caderno One Piece',
+                                '37.40',
+                                'img/caderno21.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Caderno One Piece','37.40','img/caderno21.png')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                        <a href="produto.html?nome=Caderno One Piece&preco=38.00&img=img/caderno22.png"
+                        class="text-decoration-none text-dark">
+                            <img src="img/caderno22.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caderno One Piece</h5>
+                                <p>Capa dura personalizada</p>
+                                <p class="price">R$ 38,00</p></a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caderno One Piece',
+                                '38.00',
+                                'img/caderno22.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Caderno One Piece','38.00','img/caderno22.png')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                        <a href="produto.html?nome=Caderno One Piece&preco=39.00&img=img/caderno23.png"
+                        class="text-decoration-none text-dark">
+                            <img src="img/caderno23.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caderno One Piece</h5>
+                                <p>Capa dura personalizada</p>
+                                <p class="price">R$ 39,00</p></a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caderno One Piece',
+                                '39.00',
+                                'img/caderno23.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Caderno One Piece','39.00','img/caderno23.png')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                        <a href="produto.html?nome=Caderno Demon Slayer&preco=40.00&img=img/caderno24.png"
+                        class="text-decoration-none text-dark">
+                            <img src="img/caderno24.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caderno Demon Slayer</h5>
+                                <p>Capa dura personalizada</p>
+                                <p class="price">R$ 40,00</p></a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                               <button onclick="adicionarCarrinho(
+                                'Caderno Demon Slayer',
+                                '40.00',
+                                'img/caderno24.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Caderno Demon Slayer','40.00','img/caderno24.png')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                        <a href="produto.html?nome=Caderno Demon Slayer&preco=41.00&img=img/caderno25.png"
+                        class="text-decoration-none text-dark">
+                            <img src="img/caderno25.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caderno Demon Slayer</h5>
+                                <p>Capa dura personalizada</p>
+                                <p class="price">R$ 41,00</p></a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caderno Demon Slayer',
+                                '41.00',
+                                'img/caderno25.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Caderno Demon Slayer','41.00','img/caderno25.png')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                        <a href="produto.html?nome=Caderno Demon Slayer&preco=42.00&img=img/caderno26.png"
+                        class="text-decoration-none text-dark">
+                            <img src="img/caderno26.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caderno Demon Slayer</h5>
+                                <p>Capa dura personalizada</p>
+                                <p class="price">R$ 42,00</p></a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caderno Demon Slayer',
+                                '42.00',
+                                'img/caderno26.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Caderno Demon Slayer','42.00','img/caderno26.png')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Caderno Demon Slayer&preco=45.00&img=img/caderno27.png"
+                            class="text-decoration-none text-dark">
+                            <img src="img/caderno27.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Caderno Demon Slayer</h5>
+                                <p>Capa dura personalizada</p>
+                                <p class="price">R$ 45,00</p></a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+                                <button onclick="adicionarCarrinho(
+                                'Caderno Demon Slayer',
+                                '45.00',
+                                'img/caderno27.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Caderno Demon Slayer','45.00','img/caderno27.png')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+<div id="mensagemCarrinho" class="toast">
+  Produto adicionado ao carrinho!
+</div>
+
+                <script>
+function atualizarContador() {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    document.getElementById("contador-carrinho").innerText = carrinho.length;
+}
+
+// roda quando a página carrega
+atualizarContador();
+</script>
+
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+
+<script>
+function buscarProduto(event) {
+    event.preventDefault();
+
+    const texto = document.getElementById("searchInput").value.toLowerCase();
+    const produtos = document.querySelectorAll(".col-md-3");
+
+    let encontrou = false;
+
+    produtos.forEach(produto => {
+        const nome = produto.innerText.toLowerCase();
+
+        if (nome.includes(texto)) {
+            produto.style.display = "block";
+            encontrou = true;
+        } else {
+            produto.style.display = "none";
+        }
+    });
+
+    if (!encontrou) {
+        alert("Nenhum produto encontrado!");
+    }
+}
+</script>
+<script>
+function adicionarCarrinho(nome, preco, img) {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    carrinho.push({
+        nome: nome,
+        preco: parseFloat(preco),
+        img: img
+    });
+
+    localStorage.setItem("carrinho", JSON.stringify(carrinho));
+
+    atualizarContador(); // atualiza número do carrinho
+
+    mostrarMensagem();
+}
+
+// contador
+function atualizarContador() {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+    document.getElementById("contador-carrinho").innerText = carrinho.length;
+}
+
+// roda quando carregar
+atualizarContador();
+
+function mostrarMensagem() {
+    const msg = document.getElementById("mensagemCarrinho");
+
+    msg.classList.add("show");
+
+    setTimeout(() => {
+        msg.classList.remove("show");
+    }, 2000); // desaparece em 2 segundos
+}
+
+function comprarItem(index) {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    let produto = carrinho[index];
+
+    // salva só o item escolhido
+    localStorage.setItem("produtoCompra", JSON.stringify(produto));
+
+    // vai pra tela de pagamento
+    window.location.href = "pagamento.html";
+}
+function comprarDireto(nome, preco, img) {
+
+    let produto = {
+        nome: nome,
+        preco: Number(preco),
+        img: img
+    };
+
+    // salva só o produto escolhido
+    localStorage.setItem("produtoCompra", JSON.stringify(produto));
+
+    // vai para a página de pagamento
+    window.location.href = "pagamento.html";
+}
+``
+
+
+</script>
+
+
+    <!-- FOOTER -->
+    <footer class="navbar-custom text-white text-center  p-3">
+        <p class="mb-0"><br>© 2026 Papelaria Anime Paper - Todos os direitos reservados
+        </p>
+
+    <li class="nav-item">
+     <a class="nav-link active text-white" aria-current="page" href="suporte.html">FAQ / Suporte</a>
+     </li>
+
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

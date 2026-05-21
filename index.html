@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Anime Paper</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    </li>
+            
+
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .carousel-item img {
+            height: 650px;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.55);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .price {
+            font-weight: bold;
+            color: #198754;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            margin-top: 50px;
+            
+        }
+        .carousel-item{
+            background-color: transparent;
+        }
+        .toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #28a745;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 5px;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+}
+.btn-comprar {
+  width: 100%;
+  padding: 12px;
+  background-color: #28a745; 
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: 0.3s;
+}
+
+.btn-comprar:hover {
+  background-color: #218838;
+  transform: scale(1.02);
+}
+
+    </style>
+</head>
+
+<body>
+    <header>
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid">
+        <a class="navbar-brand text-white" href="index.html">Anime Paper</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="sobre.html">Sobre</a>
+                </li>
+
+                
+
+                
+
+
+                <!-- ✅ CARRINHO CORRIGIDO -->
+                <li class="nav-item position-relative">
+                    <a class="nav-link text-white" href="carrinho.html">
+                        🛒 Carrinho
+                        <span id="contador-carrinho"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            0
+                        </span>
+                    </a>
+                </li>
+            
+                <!-- MENU PRODUTOS -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-white" href="pagamento.html" role="button"
+                        data-bs-toggle="dropdown">
+                        Produtos
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="cadernos.html">Cadernos</a></li>
+                        <li><a class="dropdown-item" href="canetas.html">Canetas</a></li>
+                        <li><a class="dropdown-item" href="estojos.html">Estojos</a></li>
+                        <li><a class="dropdown-item" href="mochilas.html">Mochilas</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+
+            <!-- BUSCA -->
+            <form class="d-flex" onsubmit="buscarProduto(event)">
+                <input id="searchInput" class="form-control me-2" type="search" placeholder="Buscar produto...">
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+
+        </div>
+    </div>
+</nav>
+</header>
+
+    <main>
+</br>
+</br>
+
+    <style>
+#carouselExampleIndicators {
+    width: 1920px;
+    height: 500px; /* altura do banner */
+}
+
+.carousel-item {
+    height: 500px;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+    
+.navbar-custom {
+    background-color: #C8C4FE;
+}
+
+</style>
+
+<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="img/Imagem Carrossel 3.png" class="d-block w-100" alt="Caderno">
+        </div>
+        <div class="carousel-item">
+            <img src="img/Imagem Carrossel 2.png" class="d-block w-100" alt="Estojo">
+        </div>
+        <div class="carousel-item">
+            <img src="img/Imagem Carrossel 1.png" class="d-block w-100" alt="Mochila">
+        </div>
+
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+        data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+        data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+
+</div>
+</script>
+
+<script>
+function atualizarContador() {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    document.getElementById("contador-carrinho").innerText = carrinho.length;
+}
+
+// roda quando a página carrega
+atualizarContador();
+</script>
+
+
+
+        <!-- PRODUTOS -->
+        <section class="py-5">
+<div class="container">
+<h2 class="text-center mb-4 fw-bold">Nossos Produtos:</h2>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+<div class="card h-100">
+<!-- LINK PARA A PÁGINA DO PRODUTO -->
+<a href="produto.html?nome=Caderno Naruto&preco=35.00&img=img/Caderno01.png"
+class="text-decoration-none text-dark">
+
+<img src="img/Caderno01.png" class="card-img-top">
+<div class="card-body text-center">
+<h5>Caderno Naruto</h5>
+<p>Capa dura personalizada</p>
+<p class="price">R$ 35,00</p>
+
+</a>
+<!-- BOTÕES CONTINUAM FUNCIONANDO -->
+ <div class="px-3 pb-3"></div>
+
+<button onclick="adicionarCarrinho('Caderno Naruto','35.00','img/Caderno01.png')" class="btn btn-outline-primary w-100 mb-2">
+Adicionar ao carrinho
+</button>
+<button onclick="comprarDireto('Caderno Naruto','35.00','img/Caderno01.png')" class="btn btn-primary w-100">
+Comprar
+</button>
+</div>
+</div>
+</div>
+
+
+<div class="col-md-3">
+<div class="card h-100">
+    <!-- LINK PARA A PÁGINA DO PRODUTO -->
+<a href="produto.html?nome=Caderno Jujutsu Kaisen&preco=32.00&img=img/caderno18.png"
+class="text-decoration-none text-dark">
+<img src="img/caderno18.png" class="card-img-top">
+<div class="card-body text-center">
+<h5>Caderno Jujutsu Kaisen</h5>
+<p>Capa dura personalizada</p>
+<p class="price">R$ 32,00</p>
+
+</a>
+<!-- BOTÕES CONTINUAM FUNCIONANDO -->
+ <div class="px-3 pb-3"></div>
+
+<button onclick="adicionarCarrinho('Caderno Jujutsu Kaisen','32.00','img/caderno18.png')" class="btn btn-outline-primary w-100 mb-2">
+Adicionar ao Carrinho
+</button>
+<button onclick="comprarDireto('Caderno Jujutsu Kaisen','32.00','img/caderno18.png')" class="btn btn-primary w-100">
+Comprar
+</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card h-100">
+<!-- LINK PARA A PÁGINA DO PRODUTO -->
+<a href="produto.html?nome=Caderno One Piece&preco=30.00&img=img/caderno20.png"
+class="text-decoration-none text-dark">
+
+<img src="img/caderno20.png" class="card-img-top">
+<div class="card-body text-center">
+<h5>Caderno One Piece</h5>
+<p>Capa dura personalizada</p>
+<p class="price">R$ 30,00</p>
+
+</a>
+<!-- BOTÕES CONTINUAM FUNCIONANDO -->
+ <div class="px-3 pb-3"></div>
+
+<button onclick="adicionarCarrinho('Caderno One Piece','30.00','img/caderno20.png')" class="btn btn-outline-primary w-100 mb-2">
+Adicionar ao Carrinho
+</button>
+<button onclick="comprarDireto('Caderno One Piece','30.00','img/caderno20.png')" class="btn btn-primary w-100">
+Comprar
+</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card h-100">
+    <!-- LINK PARA A PÁGINA DO PRODUTO -->
+<a href="produto.html?nome=Caderno Demon Slayer&preco=40.00&img=img/caderno24.png"
+class="text-decoration-none text-dark">
+<img src="img/caderno24.png" class="card-img-top">
+<div class="card-body text-center">
+<h5>Caderno Demon Slayer</h5>
+<p>Capa dura personalizada</p>
+<p class="price">R$ 40,00</p>
+
+</a>
+<!-- BOTÕES CONTINUAM FUNCIONANDO -->
+ <div class="px-3 pb-3"></div>
+
+<button onclick="adicionarCarrinho('Caderno Demon Slayer','40.00','img/caderno24.png')" class="btn btn-outline-primary w-100 mb-2">
+Adicionar ao Carrinho
+</button>
+<button onclick="comprarDireto('Caderno Demon Slayer','40.00','img/caderno24.png')" class="btn btn-primary w-100">
+Comprar
+</button>
+</div>
+</div>
+</div>
+
+<!-- CANETAS -->
+
+<div class="col-md-3">
+<div class="card h-10">
+<a href="produto.html?nome=Caneta Toge Inumaki&preco=10.00&img=img/Caneta1 copiar.png"
+class="text-decoration-none text-dark">
+<img src="img/caneta_1024.png" class="card-img-top">
+<div class="card-body text-center">
+<h5>Caneta Toge Inumaki</h5>
+<p>Caneta personalizada</p>
+<p class="price">R$ 10,00</p>
+
+</a>
+<!-- BOTÕES CONTINUAM FUNCIONANDO -->
+ <div class="px-3 pb-3"></div>
+
+<button onclick="adicionarCarrinho('Caneta Toge Inumaki','10.00','img/Caneta1 copiar.png')" class="btn btn-outline-primary w-100 mb-2">
+Adicionar ao Carrinho
+</button>
+<button onclick="comprarDireto('Caneta Toge Inumaki','10.00','img/Caneta1 copiar.png')" class="btn btn-primary w-100">
+Comprar
+</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card h-10">
+<a href="produto.html?nome=Caneta Demon Slayer&preco=8.00&img=img/caneta24.png"
+class="text-decoration-none text-dark">
+<img src="img/caneta24corri.png" class="card-img-top">
+<div class="card-body text-center">
+<h5>Caneta Demon Slayer</h5>
+<p>Caneta personalizada</p>
+<p class="price">R$ 8,00</p>
+
+</a>
+<!-- BOTÕES CONTINUAM FUNCIONANDO -->
+ <div class="px-3 pb-3"></div>
+
+<button onclick="adicionarCarrinho('Caneta Demon Slayer','8.00','img/caneta24.png')" class="btn btn-outline-primary w-100 mb-2">
+Adicionar ao Carrinho
+</button>
+<button onclick="comprarDireto('Caneta Demon Slayer','8.00','img/caneta24.png')" class="btn btn-primary w-100">
+Comprar
+</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card h-10">
+<a href="produto.html?nome=Caneta Naruto&preco=7.00&img=img/caneta15.png"
+class="text-decoration-none text-dark">
+<img src="img/caneta15corrigida.png" class="card-img-top">
+<div class="card-body text-center">
+<h5>Caneta Naruto</h5>
+<p>Caneta personalizada</p>
+<p class="price">R$ 7,00</p>
+
+</a>
+<!-- BOTÕES CONTINUAM FUNCIONANDO -->
+ <div class="px-3 pb-3"></div>
+
+<button onclick="adicionarCarrinho('Caneta Naruto','7.00','img/caneta15.png')" class="btn btn-outline-primary w-100 mb-2">
+Adicionar ao Carrinho
+</button>
+<button onclick="comprarDireto('Caneta Naruto','7.00','img/caneta15.png')" class="btn btn-primary w-100">
+Comprar
+</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card h-10">
+<a href="produto.html?nome=Caneta One Piece&preco=8.50&img=img/caneta20.png"
+class="text-decoration-none text-dark">
+<img src="img/caneta20corri.png" class="card-img-top">
+<div class="card-body text-center">
+<h5>Caneta One Piece</h5>
+<p>Caneta personalizada</p>
+<p class="price">R$ 8,50</p>
+
+</a>
+<!-- BOTÕES CONTINUAM FUNCIONANDO -->
+ <div class="px-3 pb-3"></div>
+
+<button onclick="adicionarCarrinho('Caneta One Piece','8.50','img/caneta20.png')" class="btn btn-outline-primary w-100 mb-2">
+Adicionar ao Carrinho
+</button>
+<button onclick="comprarDireto('Caneta One Piece','8.50','img/caneta20.png')" class="btn btn-primary w-100">
+Comprar
+</button>
+</div>
+</div>
+</div>
+
+<!-- ESTOJOS -->
+
+<div class="col-md-3">
+<div class="card h-100">
+<a href="produto.html?nome=Estojo One Piece&preco=80.00&img=img/Estojo3 copiar.jpg"
+class="text-decoration-none text-dark">
+<img src="img/Estojo3 copiar.jpg" class="card-img-top">
+<div class="card-body text-center">
+<h5>Estojo One Piece</h5>
+<p>Estojo personalizado</p>
+<p class="price">R$ 80,00</p>
+
+</a>
+<!-- BOTÕES CONTINUAM FUNCIONANDO -->
+ <div class="px-3 pb-3"></div>
+
+<button onclick="adicionarCarrinho('Estojo One Piece','80.00','img/Estojo3 copiar.jpg')" class="btn btn-outline-primary w-100 mb-2">
+Adicionar ao Carrinho 
+</button>
+<button onclick="comprarDireto('Estojo One Piece','80.00','img/Estojo3 copiar.jpg')" class="btn btn-primary w-100">
+Comprar
+</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card h-100">
+<a href="produto.html?nome=Estojo Jujutsu Kaisen&preco=120.00&img=img/estojo21.png"
+class="text-decoration-none text-dark">
+<img src="img/estojo21.png" class="card-img-top">
+<div class="card-body text-center">
+<h5>Estojo Jujutsu Kaisen</h5>
+<p>Estojo personalizado</p>
+<p class="price">R$ 120,00</p>
+
+</a>
+<!-- BOTÕES CONTINUAM FUNCIONANDO -->
+ <div class="px-3 pb-3"></div>
+
+<button onclick="adicionarCarrinho('Estojo Jujutsu Kaisen','120.00','img/estojo21.png')" class="btn btn-outline-primary w-100 mb-2">
+Adicionar ao Carrinho 
+</button>
+<button onclick="comprarDireto('Estojo Jujutsu Kaisen','120.00','img/estojo21.png')" class="btn btn-primary w-100">
+Comprar
+</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card h-100">
+<a href="produto.html?nome=Estojo Naruto&preco=100.00&img=img/estojo17.png"
+class="text-decoration-none text-dark">
+<img src="img/estojo17.png" class="card-img-top">
+<div class="card-body text-center">
+<h5>Estojo Naruto</h5>
+<p>Estojo personalizado</p>
+<p class="price">R$ 100,00</p>
+
+</a>
+<!-- BOTÕES CONTINUAM FUNCIONANDO -->
+ <div class="px-3 pb-3"></div>
+
+<button onclick="adicionarCarrinho('Estojo Naruto','100.00','img/estojo17.png')" class="btn btn-outline-primary w-100 mb-2">
+Adicionar ao Carrinho
+</button>
+<button onclick="comprarDireto('Estojo Naruto','100.00','img/estojo17.png')" class="btn btn-primary w-100">
+Comprar
+</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card h-100">
+<a href="produto.html?nome=Estojo Demon Slayer&preco=130.00&img=img/estojo24.png"
+class="text-decoration-none text-dark">
+<img src="img/estojo24.png" class="card-img-top">
+<div class="card-body text-center">
+<h5>Estojo Demon Slayer</h5>
+<p>Estojo personalizado</p>
+<p class="price">R$ 130,00</p>
+
+</a>
+<!-- BOTÕES CONTINUAM FUNCIONANDO -->
+ <div class="px-3 pb-3"></div>
+
+<button onclick="adicionarCarrinho('Estojo Demon Slayer','130.00','img/estojo24.png')" class="btn btn-outline-primary w-100 mb-2">
+Adicionar ao Carrinho
+</button>
+<button onclick="comprarDireto('Estojo Demon Slayer','130.00','img/estojo24.png')" class="btn btn-primary w-100">
+Comprar
+</button>
+</div>
+</div>
+</div>
+
+<!-- MOCHILAS -->
+
+<div class="col-md-3">
+<div class="card h-100">
+<a href="produto.html?nome=Mochila Naruto&preco=180.00&img=img/mochila13.png"
+class="text-decoration-none text-dark">
+<img src="img/mochila13.png" class="card-img-top">
+<div class="card-body text-center">
+<h5>Mochila Naruto</h5>
+<p>Mochila personalizada</p>
+<p class="price">R$ 180,00</p>
+
+</a>
+<!-- BOTÕES CONTINUAM FUNCIONANDO -->
+ <div class="px-3 pb-3"></div>
+
+<button onclick="adicionarCarrinho('Mochila Naruto','180.00','img/mochila13.png')" class="btn btn-outline-primary w-100 mb-2">
+Adicionar ao Carrinho
+</button>
+<button onclick="comprarDireto('Mochila Naruto','180.00','img/mochila13.png')" class="btn btn-primary w-100">
+Comprar
+</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card h-100">
+<a href="produto.html?nome=Mochila Demon Slayer&preco=200.00&img=img/Mochila2 copiar.png"
+class="text-decoration-none text-dark">
+<img src="img/Mochila2 copiar.png" class="card-img-top">
+<div class="card-body text-center">
+<h5>Mochila Demon Slayer</h5>
+<p>Mochila personalizada</p>
+<p class="price">R$ 200,00</p>
+
+</a>
+<!-- BOTÕES CONTINUAM FUNCIONANDO -->
+ <div class="px-3 pb-3"></div>
+
+<button onclick="adicionarCarrinho('Mochila Demon Slayer','200.00','img/Mochila2 copiar.png')" class="btn btn-outline-primary w-100 mb-2">
+Adicionar ao Carrinho
+</button>
+<button onclick="comprarDireto('Mochila Demon Slayer','200.00','img/Mochila2 copiar.png')" class="btn btn-primary w-100">
+Comprar
+</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card h-100">
+<a href="produto.html?nome=Mochila One Piece&preco=220.00&img=img/mochila20.png"
+class="text-decoration-none text-dark">
+<img src="img/mochila20.png" class="card-img-top">
+<div class="card-body text-center">
+<h5>Mochila One Piece</h5>
+<p>Mochila personalizada</p>
+<p class="price">R$ 220,00</p>
+
+</a>
+<!-- BOTÕES CONTINUAM FUNCIONANDO -->
+ <div class="px-3 pb-3"></div>
+
+<button onclick="adicionarCarrinho('Mochila One Piece','220.00','img/mochila20.png')" class="btn btn-outline-primary w-100 mb-2">
+Adicionar ao Carrinho
+</button>
+<button onclick="comprarDireto('Mochila One Piece','220.00','img/mochila20.png')" class="btn btn-primary w-100">
+Comprar
+</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card h-100">
+<a href="produto.html?nome=Mochila Toge Inumaki&preco=210.00&img=img/mochila24.png"
+class="text-decoration-none text-dark">
+<img src="img/mochila24.png" class="card-img-top">
+<div class="card-body text-center">
+<h5>Mochila Toge Inumaki</h5>
+<p>Mochila personalizada</p>
+<p class="price">R$ 210,00</p>
+
+</a>
+<!-- BOTÕES CONTINUAM FUNCIONANDO -->
+ <div class="px-3 pb-3"></div>
+
+<button onclick="adicionarCarrinho('Mochila Toge Inumaki','210.00','img/mochila24.png')" class="btn btn-outline-primary w-100 mb-2">
+Adicionar ao Carrinho
+</button>
+<button onclick="comprarDireto('Mochila Toge Inumaki','210.00','img/mochila24.png')" class="btn btn-primary w-100">
+Comprar
+</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+                
+<section>                
+<div id="mensagemCarrinho" class="toast">
+  Produto adicionado ao carrinho!
+</div>
+
+                <script>
+function atualizarContador() {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    document.getElementById("contador-carrinho").innerText = carrinho.length;
+}
+
+// roda quando a página carrega
+atualizarContador();
+</script>
+
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+
+<script>
+function buscarProduto(event) {
+    event.preventDefault();
+
+    const texto = document.getElementById("searchInput").value.toLowerCase();
+    const produtos = document.querySelectorAll(".col-md-3");
+
+    let encontrou = false;
+
+    produtos.forEach(produto => {
+        const nome = produto.innerText.toLowerCase();
+
+        if (nome.includes(texto)) {
+            produto.style.display = "block";
+            encontrou = true;
+        } else {
+            produto.style.display = "none";
+        }
+    });
+
+    if (!encontrou) {
+        alert("Nenhum produto encontrado!");
+    }
+}
+</script>
+<script>
+function adicionarCarrinho(nome, preco, img) {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    carrinho.push({
+        nome: nome,
+        preco: parseFloat(preco),
+        img: img
+    });
+
+    localStorage.setItem("carrinho", JSON.stringify(carrinho));
+
+    atualizarContador(); // atualiza número do carrinho
+
+    mostrarMensagem();
+}
+
+// contador
+function atualizarContador() {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+    document.getElementById("contador-carrinho").innerText = carrinho.length;
+}
+
+// roda quando carregar
+atualizarContador();
+
+function mostrarMensagem() {
+    const msg = document.getElementById("mensagemCarrinho");
+
+    msg.classList.add("show");
+
+    setTimeout(() => {
+        msg.classList.remove("show");
+    }, 2000); // desaparece em 2 segundos
+}
+
+function comprarItem(index) {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    let produto = carrinho[index];
+
+    // salva só o item escolhido
+    localStorage.setItem("produtoCompra", JSON.stringify(produto));
+
+    // vai pra tela de pagamento
+    window.location.href = "pagamento.html";
+}
+function comprarDireto(nome, preco, img) {
+
+    let produto = {
+        nome: nome,
+        preco: Number(preco),
+        img: img
+    };
+
+    // salva só o produto escolhido
+    localStorage.setItem("produtoCompra", JSON.stringify(produto));
+
+    // vai para a página de pagamento
+    window.location.href = "pagamento.html";
+
+    
+}
+
+
+
+</script>
+
+
+
+    <!-- FOOTER -->
+    <footer class="navbar-custom text-white text-center  p-3">
+        <p class="mb-0"><br>© 2026 Papelaria Anime Paper - Todos os direitos reservados
+        </p>
+
+    <li class="nav-item">
+     <a class="nav-link active text-white" aria-current="page" href="suporte.html">FAQ / Suporte</a>
+     </li>
+
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    
+
+</body>
+</html>

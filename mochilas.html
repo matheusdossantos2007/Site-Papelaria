@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="pt-br">
+    <!DOCTYPE html>
+    <html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadernos</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    </li>
+            
+
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .carousel-item img {
+            height: 650px;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.55);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .price {
+            font-weight: bold;
+            color: #198754;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            margin-top: 50px;
+        }
+        .carousel-item{
+            background-color: transparent;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid">
+        <a class="navbar-brand text-white" href="index.html">Anime Paper</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="sobre.html">Sobre</a>
+                </li>
+
+                
+
+                <!-- ✅ CARRINHO CORRIGIDO -->
+                <li class="nav-item position-relative">
+                    <a class="nav-link text-white" href="carrinho.html">
+                        🛒 Carrinho
+                        <span id="contador-carrinho"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            0
+                        </span>
+                    </a>
+                </li>
+
+                <!-- MENU PRODUTOS -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-white" href="#" role="button"
+                        data-bs-toggle="dropdown">
+                        Produtos
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="cadernos.html">Cadernos</a></li>
+                        <li><a class="dropdown-item" href="canetas.html">Canetas</a></li>
+                        <li><a class="dropdown-item" href="estojos.html">Estojos</a></li>
+                        <li><a class="dropdown-item" href="mochilas.html">Mochilas</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+
+            <!-- BUSCA -->
+            <form class="d-flex" onsubmit="buscarProduto(event)">
+                <input id="searchInput" class="form-control me-2" type="search" placeholder="Buscar produto...">
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+
+        </div>
+    </div>
+</nav>
+</header>
+
+    <main>
+</br>
+</br>
+
+    <style>
+    #carouselExampleIndicators {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .carousel-item img {
+        height: 700px;
+        object-fit: cover;
+    }
+    
+.navbar-custom {
+    background-color: #C8C4FE;
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #28a745;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 5px;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+}
+ .toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #28a745;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 5px;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+}
+.btn-comprar {
+  width: 100%;
+  padding: 12px;
+  background-color: #28a745; 
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: 0.3s;
+}
+
+.btn-comprar:hover {
+  background-color: #218838;
+  transform: scale(1.02);
+}
+
+</style>
+</br>
+
+
+<script>
+function atualizarContador() {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    document.getElementById("contador-carrinho").innerText = carrinho.length;
+}
+
+// roda quando a página carrega
+atualizarContador();
+</script>
+
+
+ <section class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-4 fw-bold">Nossos Modelos de Mochilas:</h2>
+ 
+                <div class="row g-4">
+ 
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Mochila Demon Slayer&preco=150.00&img=img/Mochila1 copiar.png"
+                            class="text-decoration-none text-dark">
+                            <img src="img/Mochila1 copiar.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Mochila Demon Slayer</h5>
+                                <p>Mochila personalizada</p>
+                                <p class="price">R$ 150,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                <button onclick="adicionarCarrinho(
+                                'Mochila Demon Slayer',
+                                '150.00',
+                                'img/Mochila1 copiar.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Mochila Demon Slayer','150.00','img/Mochila1 copiar.png')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Mochila Demon Slayer&preco=200.00&img=img/Mochila2 copiar.png"
+                            class="text-decoration-none text-dark">
+                            <img src="img/Mochila2 copiar.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Mochila Demon Slayer</h5>
+                                <p>Mochila personalizada</p>
+                                <p class="price">R$ 200,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                <button onclick="adicionarCarrinho(
+                                'Mochila Demon Slayer',
+                                '200.00',
+                                'img/Mochila2 copiar.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Mochila Demon Slayer','200.00','img/Mochila2 copiar.png')" 
+class="btn btn-primary w-100">
+    Comprar
+</button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                        <a href="produto.html?nome=Mochila Demon Slayer&preco=170.00&img=img/Mochila3.png"
+class="text-decoration-none text-dark">
+                            <img src="img/Mochila3.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Mochila Demon Slayer</h5>
+                                <p>Mochila personalizada</p>
+                                <p class="price">R$ 170,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                <button onclick="adicionarCarrinho(
+                                'Mochila Demon Slayer',
+                                '170.00',
+                                'img/Mochila3.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Mochila Demon Slayer','170.00','img/Mochila3.png')" 
+class="btn btn-primary w-100">
+    Comprar
+</button>
+                            </div>
+                        </div>
+                    </div>
+ 
+
+                        <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Mochila Demon Slayer&preco=195.00&img=img/Mochila4.png"
+class="text-decoration-none text-dark">
+                            <img src="img/Mochila4.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Mochila Demon Slayer</h5>
+                                <p>Mochila personalizada</p>
+                                <p class="price">R$ 195,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                <button onclick="adicionarCarrinho(
+                                'Mochila Demon Slayer',
+                                '195.00',
+                                'img/Mochila4.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Mochila Demon Slayer','195.00','img/Mochila4.png')" 
+                            class="btn btn-primary w-100">
+                                Comprar
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+ 
+ 
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Mochila Naruto&preco=180.00&img=img/mochila13.png"
+class="text-decoration-none text-dark">
+                            <img src="img/mochila13.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Mochila Naruto</h5>
+                                <p>Mochila personalizada</p>
+                                <p class="price">R$ 180,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                <button onclick="adicionarCarrinho(
+                                'Mochila Naruto',
+                                '180.00',
+                                'img/mochila13.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Mochila Naruto','180.00','img/mochila13.png')" 
+class="btn btn-primary w-100">
+    Comprar
+</button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Mochila Naruto&preco=185.00&img=img/mochila15.png"
+class="text-decoration-none text-dark">
+                            <img src="img/mochila15.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Mochila Naruto</h5>
+                                <p>Mochila personalizada</p>
+                                <p class="price">R$ 185,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                <button onclick="adicionarCarrinho(
+                                'Mochila Naruto',
+                                '185.00',
+                                'img/mochila15.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                           <button onclick="comprarDireto('Mochila Naruto','185.00','img/mochila15.png')" 
+class="btn btn-primary w-100">
+    Comprar
+</button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Mochila Naruto&preco=160.00&img=img/mochila16.png"
+class="text-decoration-none text-dark">
+                            <img src="img/mochila16.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Mochila Naruto</h5>
+                                <p>Mochila personalizada</p>
+                                <p class="price">R$ 160,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                <button onclick="adicionarCarrinho(
+                                'Mochila Naruto',
+                                '160.00',
+                                'img/mochila16.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Mochila Naruto','160.00','img/mochila16.png')" 
+class="btn btn-primary w-100">
+    Comprar
+</button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Mochila Naruto&preco=175.00&img=img/mochila17.png"
+class="text-decoration-none text-dark">
+                            <img src="img/mochila17.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Mochila Naruto</h5>
+                                <p>Mochila personalizada</p>
+                                <p class="price">R$ 175,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                <button onclick="adicionarCarrinho(
+                                'Mochila Naruto',
+                                '175.00',
+                                'img/mochila17.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Mochila Naruto','175.00','img/mochila17.png')" 
+class="btn btn-primary w-100">
+    Comprar
+</button>
+                            </div>
+                        </div>
+                    </div>
+ 
+ 
+ 
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Mochila One Piece&preco=190.00&img=img/mochila18.png"
+class="text-decoration-none text-dark">
+                            <img src="img/mochila18.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Mochila One Piece</h5>
+                                <p>Mochila personalizada</p>
+                                <p class="price">R$ 190,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                <button onclick="adicionarCarrinho(
+                                'Mochila One Piece',
+                                '190.00',
+                                'img/mochila18.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Mochila One Piece','190.00','img/mochila18.png')" 
+class="btn btn-primary w-100">
+    Comprar
+</button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Mochila One Piece&preco=165.00&img=img/mochila19.png"
+class="text-decoration-none text-dark">
+                            <img src="img/mochila19.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Mochila One Piece</h5>
+                                <p>Mochila personalizada</p>
+                                <p class="price">R$ 165,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                <button onclick="adicionarCarrinho(
+                                'Mochila One Piece',
+                                '165.00',
+                                'img/mochila19.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Mochila One Piece','165.00','img/mochila19.png')" 
+class="btn btn-primary w-100">
+    Comprar
+</button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Mochila One Piece&preco=220.00&img=img/mochila20.png"
+class="text-decoration-none text-dark">
+                            <img src="img/mochila20.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Mochila One Piece</h5>
+                                <p>Mochila personalizada</p>
+                                <p class="price">R$ 220,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                <button onclick="adicionarCarrinho(
+                                'Mochila One Piece',
+                                '220.00',
+                                'img/mochila20.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Mochila One Piece','220.00','img/mochila20.png')" 
+class="btn btn-primary w-100">
+    Comprar
+</button>
+                        </div>
+                    </div>
+                </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Mochila One Piece&preco=150.00&img=img/mochila21.png"
+class="text-decoration-none text-dark">
+                            <img src="img/mochila21.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Mochila One Piece</h5>
+                                <p>Mochila personalizada</p>
+                                <p class="price">R$ 150,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                <button onclick="adicionarCarrinho(
+                                'Mochila One Piece',
+                                '150.00',
+                                'img/mochila21.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Mochila One Piece','150.00','img/mochila21.png')" 
+class="btn btn-primary w-100">
+    Comprar
+</button>
+                        </div>
+                    </div>
+                </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Mochila Jujutsu Kaisen&preco=188.00&img=img/mochila22.png"
+class="text-decoration-none text-dark">
+                            <img src="img/mochila22.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Mochila Jujutsu Kaisen</h5>
+                                <p>Mochila personalizada</p>
+                                <p class="price">R$ 188,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                <button onclick="adicionarCarrinho(
+                                'Mochila Jujutsu Kaisen',
+                                '188.00',
+                                'img/mochila22.pn'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Mochila Jujutsu Kaisen','188.00','img/mochila22.png')" 
+class="btn btn-primary w-100">
+    Comprar
+</button>
+                        </div>
+                    </div>
+                </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Mochila Toge Inumaki&preco=210.00&img=img/mochila24.png"
+class="text-decoration-none text-dark">
+                            <img src="img/mochila24.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Mochila Toge Inumaki</h5>
+                                <p>Mochila personalizada</p>
+                                <p class="price">R$ 210,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                <button onclick="adicionarCarrinho(
+                                'Mochila Toge Inumaki',
+                                '210.00',
+                                'img/mochila24.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+                            <button onclick="comprarDireto('Mochila Toge Inumaki','210.00','img/mochila24.png')" 
+class="btn btn-primary w-100">
+    Comprar
+</button>
+                        </div>
+                    </div>
+                </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Mochila Jujutsu Kaisen&preco=155.00&img=img/mochila23.png"
+class="text-decoration-none text-dark">
+                            <img src="img/mochila23.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Mochila Jujutsu Kaisen</h5>
+                                <p>Mochila personalizada</p>
+                                <p class="price">R$ 155,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                 <button onclick="adicionarCarrinho(
+                                'Mochila Jujutsu Kaisen',
+                                '155.00',
+                                'img/mochila23.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Mochila Jujutsu Kaisen','155.00','img/mochila23.png')" 
+class="btn btn-primary w-100">
+    Comprar
+</button>
+                        </div>
+                    </div>
+                </div>
+ 
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <a href="produto.html?nome=Mochila Jujutsu Kaisen&preco=205.00&img=img/mochila25.png"
+class="text-decoration-none text-dark">
+                            <img src="img/mochila25.png" class="card-img-top">
+                            <div class="card-body text-center">
+                                <h5>Mochila Jujutsu Kaisen</h5>
+                                <p>Mochila personalizada</p>
+                                <p class="price">R$ 205,00</p>
+
+                                </a>
+                            <!-- BOTÕES CONTINUAM FUNCIONANDO -->
+                            <div class="px-3 pb-3"></div>
+
+                                <button onclick="adicionarCarrinho(
+                                'Mochila Jujutsu Kaisen',
+                                '205.00',
+                                'img/mochila25.png'
+                            )" class="btn btn-outline-primary w-100 mb-2">
+                                Adicionar ao carrinho
+                            </button>
+
+                            <!-- Botão comprar -->
+                            <button onclick="comprarDireto('Mochila Jujutsu Kaisen','205.00','img/mochila25.png')" 
+class="btn btn-primary w-100">
+    Comprar
+</button>
+                        </div>
+                    </div>
+                </div>
+
+                    
+ 
+                </div>
+            </div>
+        </section>
+    </main>
+ <div id="mensagemCarrinho" class="toast">
+  Produto adicionado ao carrinho!
+</div>
+
+                <script>
+function atualizarContador() {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    document.getElementById("contador-carrinho").innerText = carrinho.length;
+}
+
+// roda quando a página carrega
+atualizarContador();
+</script>
+
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+
+<script>
+function buscarProduto(event) {
+    event.preventDefault();
+
+    const texto = document.getElementById("searchInput").value.toLowerCase();
+    const produtos = document.querySelectorAll(".col-md-3");
+
+    let encontrou = false;
+
+    produtos.forEach(produto => {
+        const nome = produto.innerText.toLowerCase();
+
+        if (nome.includes(texto)) {
+            produto.style.display = "block";
+            encontrou = true;
+        } else {
+            produto.style.display = "none";
+        }
+    });
+
+    if (!encontrou) {
+        alert("Nenhum produto encontrado!");
+    }
+}
+</script>
+<script>
+function adicionarCarrinho(nome, preco, img) {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    carrinho.push({
+        nome: nome,
+        preco: parseFloat(preco),
+        img: img
+    });
+
+    localStorage.setItem("carrinho", JSON.stringify(carrinho));
+
+    atualizarContador(); // atualiza número do carrinho
+
+    mostrarMensagem();
+}
+
+// contador
+function atualizarContador() {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+    document.getElementById("contador-carrinho").innerText = carrinho.length;
+}
+
+// roda quando carregar
+atualizarContador();
+
+function mostrarMensagem() {
+    const msg = document.getElementById("mensagemCarrinho");
+
+    msg.classList.add("show");
+
+    setTimeout(() => {
+        msg.classList.remove("show");
+    }, 2000); // desaparece em 2 segundos
+}
+
+function comprarItem(index) {
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    let produto = carrinho[index];
+
+    // salva só o item escolhido
+    localStorage.setItem("produtoCompra", JSON.stringify(produto));
+
+    // vai pra tela de pagamento
+    window.location.href = "pagamento.html";
+}
+function comprarDireto(nome, preco, img) {
+
+    let produto = {
+        nome: nome,
+        preco: Number(preco),
+        img: img
+    };
+
+    // salva só o produto escolhido
+    localStorage.setItem("produtoCompra", JSON.stringify(produto));
+
+    // vai para a página de pagamento
+    window.location.href = "pagamento.html";
+}
+``
+
+
+</script>
+
+
+
+
+    <!-- FOOTER -->
+    <footer class="navbar-custom text-white text-center  p-3">
+        <p class="mb-0"><br>© 2026 Papelaria Anime Paper - Todos os direitos reservados
+        </p>
+
+    <li class="nav-item">
+     <a class="nav-link active text-white" aria-current="page" href="suporte.html">FAQ / Suporte</a>
+     </li>
+
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
